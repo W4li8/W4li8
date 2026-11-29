@@ -1,0 +1,271 @@
+# Filip Slezak — resume data (single source of truth)
+# Schema: JSON Resume v1.0.0 (https://jsonresume.org/schema), written as YAML.
+# Extensions (not in the schema): `hidden: true` keeps an item out of the
+# rendered page and PDF but preserves it here (ported from commented-out LaTeX).
+# `duration` is computed by the build, so it is not stored.
+# Dates are ISO 8601 (YYYY-MM). No endDate means "Present".
+# Text fields may use Markdown-style links, [text](https://...), where one
+# line needs more than one link; otherwise the item's `url` links its title.
+
+basics:
+  name: Filip Slezak
+  label: Robotics & Autonomy Engineer
+  email: hello@filzak.dev
+  # phone: kept out of this public repo on purpose. Uncomment to show it on
+  # the page and in the printed version.
+  # phone: "+1 ..."
+  url: https://filzak.dev
+  location:
+    note: Willing to relocate
+  summary: >-
+    Robotics engineer with cross-disciplinary hands-on experience in embedded
+    software and hardware integration for autonomous applications. Fluent in
+    C++ and Python, integrating sensors, actuators, and edge compute in
+    real-time systems. Combines systems-engineering rigor with a
+    business-oriented lens on cost, schedule, and risk tradeoffs.
+  profiles:
+    - network: LinkedIn
+      username: filipslezak
+      url: https://linkedin.com/in/filipslezak
+    - network: GitHub
+      username: W4li8
+      url: https://github.com/W4li8/EduProjects
+      label: W4li8 | Portfolio
+
+summaries_archive:
+  - hidden: true
+    text: >-
+      Robotics and autonomy engineer delivering flight-tested UAV systems across
+      perception, communications, and onboard software. Led sensor, radio, and
+      infrastructure integration using ROS2, PX4, LiDAR, RGB-D, simulation, and
+      edge deployment. Operates at system level from architecture and tooling
+      to real-world testing and high-stakes demonstrations.
+
+languages:
+  - language: English
+    fluency: Advanced
+  - language: French
+    fluency: Advanced
+  - language: Spanish
+    fluency: Intermediate
+  - language: Czech
+    fluency: Intermediate
+
+skills:
+  - name: Software & Tools
+    keywords: [C/C++, Python, Bash, Git, Linux, RTOS, Docker, CI/CD, "AWS (ECR, S3)", Web, Networking]
+  - name: Robotics & Autonomy
+    keywords: [ROS2, PX4, Navigation, Sensor Fusion, Actuator Control, Gazebo SITL/HITL, QGC]
+  - name: Hardware
+    keywords:
+      - LiDAR (Ouster, Livox, Lightware)
+      - RGB-D (RealSense, Stereolabs)
+      - EO/IR gimbals (Gremsy)
+      - Radios (Silvus Technologies, TrellisWare, DoodleLabs)
+      - Embedded Computers (Nvidia Jetson Orin, Raspberry Pi, MCUs)
+  - name: Protocols
+    keywords: [MAVLink, UDP/TCP, Micro XRCE-DDS, UART, I2C, CAN, GMSL, MQTT, PWM, ADC]
+  - name: Systems Thinking
+    keywords:
+      - autonomy pipeline design
+      - sensor and actuator integration
+      - embedded and edge system deployment
+      - real-world validation and flight testing
+      - operational derisking
+      - reliability assessment
+  - name: Libraries & Frameworks
+    hidden: true
+    keywords: [OpenCV, PyTorch, NiceGUI]
+
+work:
+  - name: Soaring Aerospace
+    description: Autonomous Capabilities for Heavy Lift Drones
+    url: https://soaringaerospace.com/
+    position: Autonomy Systems and DevOps Engineer
+    location: El Segundo, California
+    startDate: "2023-11"
+    highlights:
+      - Integrated heterogeneous perception sensors (LiDAR, RGB-D, EO/IR) into flight-tested autonomy stacks, enabling collision prevention, object detection, aerial mapping, and precision landing.
+      - Collaborated with flight operations teams to refine product development, led testing campaigns, and delivered fixes during high-stakes demonstrations under pressure.
+      - Architected end-to-end CI/CD and deployment infrastructure for automated software rollouts from the cloud to edge devices, easing data retrieval from fielded systems and speeding up installation times from hours to minutes.
+      - Enhanced long-range radio communications through network separation, quality of service and mesh configuration for improved mission monitoring and situational awareness.
+      - Built Gazebo SITL/HITL simulation models and physical test rigs to validate ROS2 autonomy software in simulation and real-world flight tests, avoiding risks to expensive assets.
+    highlights_archive:
+      - Integrated Lightware, Livox, and Ouster LiDAR for collision prevention.
+      - Integrated Stereolabs and Intel RealSense depth cameras, plus Gremsy EO/IR and Siyi A8 gimbal cameras, enabling situational awareness, object detection to reduce human cognitive load, aerial mapping, precision landing, flight dashcam, and mission marker visualization.
+      - Integrated DualSense and Warthog remote controllers to support flexible operator input.
+      - Optimized radio links with SilvusTech, TrellisWare and DoodleLabs, instead of P900, for long-range communications.
+      - Upgraded the internal messaging pipeline from a custom MAVLink bridge to PX4 Micro XRCE-DDS middleware.
+      - Created URDF and SDF models for SITL/HITL software verification in Gazebo simulator.
+      - Assembled a handheld test rig and a test drone for real-world software validation and flight testing.
+      - Architected CI/CD and IaC pipelines with Docker Compose, AWS ECR and S3 for automated ROS2 code deployment to edge devices (Raspberry Pi, Auterion Skynode, Nvidia Jetson Orin NX/AGX), including custom quality-of-life tooling.
+      - Developed a NiceGUI web interface integrated with AWS ECR and S3 for OTA updates, configuration management, settings overrides, data collection, health monitoring, and remote support.
+    # TODO(Filip): latest Soaring accomplishments go here.
+
+  - name: Caltech Aerospace CAST
+    description: M4 Pro Robot Speed Build
+    position: Robot Builder and Controls Engineer
+    location: Pasadena, California
+    startDate: "2023-08"
+    endDate: "2023-09"
+    highlights:
+      - Built a full-scale morphing multi-modal robot with a team of five people to meet an industry timeline in only six weeks.
+      - Revised the software architecture and modularized interfaces to improve readability and future-proof code base.
+
+  - name: NASA Jet Propulsion Lab
+    description: Jetpack Assisted Mid-Air Helicopter Deployment
+    url: https://arxiv.org/pdf/2203.03704
+    position: Flight Testing Intern
+    location: Pasadena, California
+    startDate: "2023-05"
+    endDate: "2023-08"
+    highlights:
+      - Engineered the means to test and debug our modded PX4 Autopilot, Optitrack and ROS pipeline on a model crash drone.
+      - Configured communication networks across the software stack, from sensors and actuators to a remote control station.
+    highlights_archive:
+      - Implemented PID controllers to independently regulate rotor speeds in adverse conditions.
+      - Added operational safety features to physically kill rotors upon external command.
+      - Optimized data logging to free system resources and 10x the loop update rate.
+
+  - name: Caltech Aerospace CAST
+    description: M4 Robot Autonomy
+    url: https://www.caltech.edu/about/news/new-bioinspired-robot-flies-rolls-walks-and-more
+    position: Multi-Modal Navigation Researcher (International Visiting Student)
+    location: Pasadena, California
+    startDate: "2022-09"
+    endDate: "2023-02"
+    highlights:
+      - Published ROS2 vision-to-motion pipeline for hybrid UGV-UAV navigation using RealSense D455 + RTAB-Map SLAM.
+      - Optimized hardware interfaces and software layers for live scene perception and path planning on a Jetson Orin Nano.
+
+  - name: EPFL Biomedical Imaging Group
+    description: Image Processing Labs
+    hidden: true
+    position: Image Processing Teaching Assistant
+    location: Lausanne, Switzerland
+    startDate: "2022-02"
+    endDate: "2022-08"
+    highlights:
+      - Created interactive Jupyter notebooks that guide students in programming core image processing algorithms using simple coding patterns and step-by-step visualizations, then comparing the performance with library implementations.
+      - Adopted test-driven development to automate grading and provide comprehensive feedback evaluations.
+
+  - name: EPFL Visual Intelligence for Transportation
+    description: Vehicle Trajectory Prediction
+    hidden: true
+    position: Deep Learning Researcher
+    location: Lausanne, Switzerland
+    startDate: "2022-03"
+    endDate: "2022-06"
+    highlights:
+      - Explored contrastive learning techniques to minimize off-road and collision-prone trajectory predictions in the Argoverse dataset.
+
+  - name: Oratek
+    description: 3D Printing Farm Automation
+    url: https://oratek.com/lab
+    hidden: true
+    position: R&D Manufacturing Intern
+    location: Lausanne, Switzerland
+    startDate: "2021-10"
+    endDate: "2021-12"
+    highlights:
+      - Devised a process to loop the printing for a variety of objects on a Prusa i3 using modular parts and basic electronics.
+      - Developed a computer-aided manufacturing software in Python for custom gcode generation and action validation.
+      - Tuned production (slicer) settings to cut supervision time and minimize part post-processing at no additional cost.
+
+  - name: EPFL Spacecraft Team
+    description: Space Mission Renovation
+    position: CubeSat System Lead (Nationwide Student Project)
+    location: Lausanne, Switzerland
+    startDate: "2020-09"
+    endDate: "2021-06"
+    highlights:
+      - Redefined system requirements and subsystem interfaces for 3U CubeSats studying Earth's atmospheric composition.
+      - Secured government funding and cut projected costs by 25% through risk and constraint reassessment.
+    highlights_archive:
+      - Coordinated with partners to centralize information into a shared space and avoid loss of knowledge between teams.
+      - Winner of the EPFL x Valispace Hackathon, Data-Driven Design of a Ground Station.
+
+awards:
+  - title: CIAM Academic Excellence Scholarship
+    date: "2026"
+    url: https://ciam.edu/scholarships/
+    summary: Awarded for maintaining 3.8 - 4.0 CGPA
+  - title: BlueBotics Prize of Excellence
+    date: "2023"
+    url: https://bluebotics.com/inaugural-prix-bluebotics-excellence-robotics-epfl/
+    summary: Awarded for scientific or technical contribution to robotics
+  - title: USTA SoCal 4.0 Doubles Sectionals, Semifinalist
+    hidden: true
+    url: https://ustasocal.com/adult/leagues/socal-doubles-30-40-50-sectionals/
+    startDate: "2025-09"
+    endDate: "2026-01"
+  # TODO(Filip): latest tennis championship results go here.
+
+publications:
+  - name: Demonstrating Autonomous 3D Path Planning on a Novel Scalable UGV-UAV Morphing Robot
+    publisher: IROS 2023
+    releaseDate: "2023"
+    url: https://arxiv.org/abs/2308.00235
+    related:
+      label: Nature
+      url: https://www.nature.com/articles/s41467-023-39018-y
+  - name: Dynamically Scaled Earth-Ambient Testing of Airload-Aware Takeoff for Mars Mid-Air Helicopter Deployment
+    publisher: IEEE
+    hidden: true
+
+education:
+  - institution: CIAM, California Institute of Advanced Management
+    studyType: MBA
+    area: Executive Management & Business Analytics
+    url: https://ciam.edu/graduate-program/mba-in-executive-management-concentration-in-business-analytics/
+    location: Alhambra, California
+    startDate: "2024-09"
+    endDate: "2026-08"
+  - institution: Caltech, California Institute of Technology
+    studyType: VSR
+    area: "[Research Project](https://youtube.com/playlist?list=PLVwEXJp0w67caSdNA_WNCivq3jvS2ba1g) at the [Aerospace Center for Autonomous Systems and Technologies](https://cast.caltech.edu)"
+    url: https://cast.caltech.edu
+    projectUrl: https://youtube.com/playlist?list=PLVwEXJp0w67caSdNA_WNCivq3jvS2ba1g
+    location: Pasadena, California
+    startDate: "2022-09"
+    endDate: "2023-02"
+  - institution: EPFL, Swiss Federal Institute of Technology
+    location: Lausanne, Switzerland
+    startDate: "2017-09"
+    endDate: "2023-02"
+    degrees:
+      - studyType: MSc
+        area: "[Mobile Robotics](https://www.epfl.ch/education/master/programs/robotics/) & [Systems Engineering](https://www.epfl.ch/schools/cdm/college-of-management-of-technology/education/management-of-technology/minor-in-systems-engineering/)"
+        url: https://www.epfl.ch/education/master/programs/robotics/
+      - studyType: BSc
+        area: Microengineering
+        url: https://www.epfl.ch/education/bachelor/programs/microengineering/
+
+# JSON Resume calls this section "volunteer"; rendered as "Activities".
+volunteer:
+  - organization: Toastmasters Club 21
+    position: VP of Membership and Public Relations
+    url: https://21.toastmastersclubs.org
+    startDate: "2026-01"
+  - organization: Bounce Research
+    position: Founder and Technical Lead (side project)
+    url: https://www.bounce.love
+    startDate: "2023-06"
+  - organization: LVC Handball Club
+    position: Coach of the U15 boys team
+    url: https://www.lvc-handball.ch
+    hidden: true
+    startDate: "2018-09"
+    endDate: "2020-07"
+  - organization: CableCare (Junior Enterprise)
+    position: Co-founder and Chief of Finance
+    url: https://lje.be/fr
+    hidden: true
+    location: Brussels, Belgium
+    startDate: "2015-09"
+    endDate: "2016-06"
+    summary: Doubled shareholder value by beautifying people's electronics and earned the Entrepreneurial Skills Pass from LJE.
+
+interests:
+  - hidden: true
+    name: Smart Machines, Applied Physics, Business, Psychology, Sports, Travel and Languages

@@ -1,0 +1,131 @@
+{% set b = r.basics %}
+{% macro maybe_link(url, text) -%}
+  {% if url %}<a href="{{ url }}">{{ text }}</a>{% else %}{{ text }}{% endif %}
+{%- endmacro %}
+{% macro daterange(item, show_duration=false) -%}
+  {{ item.startDate | date }} – {{ item.get('endDate') | date }}
+  {%- if show_duration %} <strong>({{ item.startDate | duration(item.get('endDate')) }})</strong>{% endif %}
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ b.name }} | Resume</title>
+  <meta name="description" content="{{ b.name }}, {{ b.label }}. {{ b.summary }}">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <h1>{{ b.name }}</h1>
+    <p class="contact">
+      <span><a href="mailto:{{ b.email }}">{{ b.email }}</a></span>
+      {% if b.get('phone') %}<span>{{ b.phone }}</span>{% endif %}
+      {% for p in b.profiles %}
+      <span>{{ p.network }}: <a href="{{ p.url }}">{{ p.get('label') or p.username }}</a></span>
+      {% endfor %}
+      {% if b.get('location') and b.location.get('note') %}<span>{{ b.location.note }}</span>{% endif %}
+    </p>
+    {% if r.get('languages') %}
+    <p class="contact languages">
+      {% for l in r.languages %}{{ l.language }} ({{ l.fluency[:3] if l.fluency in ['Advanced', 'Intermediate'] else l.fluency }}){{ ", " if not loop.last }}{% endfor %}
+    </p>
+    {% endif %}
+    <button class="print-button" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p>{{ b.summary }}</p>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <ul class="skills">
+      {% for s in r.skills %}
+      <li><strong>{{ s.name }}:</strong> {{ s.keywords | join(", ") }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+    {% for job in r.work %}
+    <article class="entry">
+      <div class="row">
+        <h3>{{ maybe_link(job.get('url'), job.name ~ (" – " ~ job.description if job.get('description') else "")) }}</h3>
+        <span class="when">{{ daterange(job, true) }}</span>
+      </div>
+      <div class="row sub">
+        <span>{{ job.position }}</span>
+        <span>{{ job.get('location', '') }}</span>
+      </div>
+      <ul class="bullets">
+        {% for h in job.get('highlights', []) %}
+        <li>{{ h | links }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if honors %}
+  <section>
+    <h2>Awards &amp; Publications</h2>
+    <ul class="circles">
+      {% for h in honors %}
+      {% if h.kind == "publication" %}
+      <li>{{ maybe_link(h.get('url'), h.publisher) }}
+        {%- if h.get('related') %} (ft. {{ maybe_link(h.related.get('url'), h.related.label) }}){% endif %}: {{ h.name }}</li>
+      {% else %}
+      <li class="row">
+        <span>{{ maybe_link(h.get('url'), h.title ~ (" " ~ h.date if h.get('date') else "")) }}
+          {%- if h.get('summary') %}: {{ h.summary | links }}{% endif %}</span>
+        {% if h.get('startDate') %}<span class="when">{{ daterange(h) }}</span>{% endif %}
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Education</h2>
+    {% for e in r.education %}
+    {% set short, _, long = e.institution.partition(", ") %}
+    <article class="entry">
+      <div class="row">
+        <h3>{{ short }}{% if long %} – {{ long }}{% endif %}</h3>
+        <strong class="when">{{ e.startDate | date }} – {{ e.get('endDate') | date }}</strong>
+      </div>
+      <ul class="chevrons">
+        {% for d in e.get('degrees') or [e] %}
+        <li class="row">
+          <span>{{ d.studyType }} {% if d.area is linked %}{{ d.area | links }}{% else %}{{ maybe_link(d.get('url'), d.area) }}{% endif %}</span>
+          {% if loop.first %}<em>{{ e.get('location', '') }}</em>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if r.get('volunteer') %}
+  <section>
+    <h2>Activities</h2>
+    <ul class="circles">
+      {% for v in r.volunteer %}
+      <li class="row">
+        <span>{{ v.position }} at {{ maybe_link(v.get('url'), v.organization) }}</span>
+        <span class="when">{{ daterange(v) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+</main>
+</body>
+</html>
